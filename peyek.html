@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peyek Lezat</title>
+  <style>
+    /* ===== Reset & Font ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { 
+      background: linear-gradient(135deg, #fff7e6, #ffe1b3); 
+      color: #333; 
+      overflow-x: hidden;
+    }
+
+    /* ===== Header ===== */
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #ffd8a6;
+    }
+    header h1 { 
+      font-size: 2.5em; 
+      color: #d27d3a; 
+      margin-bottom: 10px; 
+    }
+    header p { font-size: 1.1em; color: #8b5e3c; }
+
+    /* ===== Main ===== */
+    main { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+
+    /* ===== Product Section ===== */
+    .product {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    .card {
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 280px;
+      overflow: hidden;
+      transform: translateY(30px);
+      opacity: 0;
+      transition: all 0.5s ease;
+    }
+    .card.visible { 
+      transform: translateY(0); 
+      opacity: 1; 
+    }
+    .card img { 
+      width: 100%; 
+      height: 180px; 
+      object-fit: cover; 
+      transition: transform 0.4s ease;
+    }
+    .card:hover img { transform: scale(1.1); }
+    .card-body { padding: 20px; }
+    .card-body h3 { color: #d27d3a; margin-bottom: 10px; font-size: 1.4em; }
+    .card-body p { font-size: 0.95em; line-height: 1.5; color: #555; margin-bottom: 15px; }
+    .price { font-weight: bold; color: #a64e1e; margin-bottom: 15px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 22px;
+      background-color: #d27d3a;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+    .btn:hover { 
+      background-color: #b45b2c; 
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding: 20px 0;
+      background-color: rgba(255,255,255,0.6);
+      backdrop-filter: blur(10px);
+      color: #8b5e3c;
+      border-top: 1px solid #ffd8a6;
+    }
+
+    @media(max-width: 600px){
+      .product { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>KERIPIK PEYEK</h1>
+    <p>Rasakan kriuknya peyek yang gurih dengan rasa yang tak terlupakan!</p>
+  </header>
+
+  <main>
+    <section class="product">
+      <div class="card">
+        <img src="https://i.ibb.co.com/4RSz5ZKW/0179f91fbc2d69fa9fa970d50a2235eb-jpg-720x720q80.jpg" alt="Peyek Kacang">
+        <div class="card-body">
+          <h3>Peyek Kacang</h3>
+          <p>Peyek kacang renyah, gurih, dan cocok dijadikan teman ngemil atau pelengkap nasi</p>
+          <div class="price">Rp12.000 / bungkus</div>
+          <a class="btn" href="https://wa.me/628121374353?text=Saya%20mau%20pesan%20Peyek%20Kacang" target="_blank">Pesan Sekarang</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://i.ibb.co.com/vvZSGK9p/d688cab39d25c9a15fc23052404cb1e2.jpg" alt="Peyek Teri">
+        <div class="card-body">
+          <h3>Peyek Teri</h3>
+          <p>Peyek teri renyah dengan rasa asin gurih khas laut. Pas untuk camilan keluarga atau teman makan nasi.</p>
+          <div class="price">Rp12.000 / bungkus</div>
+          <a class="btn" href="https://wa.me/6281213743253?text=Saya%20mau%20pesan%20Peyek%20Teri" target="_blank">Pesan Sekarang</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://i.ibb.co.com/Y7Sj7ZDF/S0f35c2a9c8094b4f81e22fce3f566a03c-jpg-720x720q80.jpg" alt="Peyek Kacang Hijau">
+        <div class="card-body">
+          <h3>Peyek Kacang Hijau</h3>
+          <p>Peyek kacang hijau yang renyah dan manis-gurih, dibuat dari kacang hijau pilihan. Cocok untuk cemilan keluarga.</p>
+          <div class="price">Rp12.000 / bungkus</div>
+          <a class="btn" href="https://wa.me/6281213743253?text=Saya%20mau%20pesan%20Peyek%20Kacang%20Hijau" target="_blank">Pesan Sekarang</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 KERIPIK PEYEK, JANGAN LUPA ORDER
+  </footer>
+
+  <script>
+    // ===== Fade-in saat scroll =====
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>
